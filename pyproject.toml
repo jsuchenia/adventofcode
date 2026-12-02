@@ -28,6 +28,7 @@ ollama = "*"
 #[tool.poetry.group.jit.dependencies]
 #numba = "*"
 #taichi = "*
+pytest = "^9.2.0"
 
 [tool.poetry.group.sync.dependencies]
 beautifulsoup4 = "*"
