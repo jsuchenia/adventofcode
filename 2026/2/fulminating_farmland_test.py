@@ -27,6 +27,8 @@ def q2(program: str) -> int:
     cur_pos = 0
     result = 0
     counts = {c: l for c, l in Counter(program).items()}
+    # When all elements are on the list - that's the magic solutino
+    # return 6 * len(program) - len(counts)
 
     while counts:
         for new_pos in range(cur_pos, cur_pos - len(PATTERN), -1):
