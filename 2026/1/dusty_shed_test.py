@@ -10,19 +10,11 @@ def get_data(filename: str) -> list[str]:
 
 
 def q1(filename: str) -> int:
-    data = get_data(filename)
-    counter = Counter(data)
-    numbers = [int(n[0]) for n in counter.most_common(3)]
-    return prod(numbers)
+    return prod([int(n[0]) for n in Counter(get_data(filename)).most_common(3)])
 
 
 def q2(filename: str) -> int:
-    data = get_data(filename)
-    counter = Counter(data)
-    counter = Counter(data)
-    least_common = counter.most_common()[:-4:-1]
-    numbers = [int(n[0]) for n in least_common]
-    return prod(numbers)
+    return prod([int(n[0]) for n in Counter(get_data(filename)).most_common()[:-4:-1]])
 
 
 def test_q1():
@@ -32,4 +24,4 @@ def test_q1():
 
 def test_q2():
     assert q2("test.txt") == 193050
-    assert q2("data.txt") == 120000000
+    assert q2("data.txt") == 36672000

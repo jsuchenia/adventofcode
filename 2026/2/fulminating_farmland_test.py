@@ -30,13 +30,13 @@ def q2(program: str) -> int:
 
     while counts:
         for new_pos in range(cur_pos, cur_pos - len(PATTERN), -1):
-            abs_pos = (new_pos + len(PATTERN)) % len(PATTERN)
+            abs_pos = new_pos % len(PATTERN)
             next_c = PATTERN[abs_pos]
-            diff = (abs_pos - cur_pos + len(PATTERN)) % len(PATTERN)
+            diff = (abs_pos - cur_pos) % len(PATTERN)
             if diff == 0:
                 diff += len(PATTERN)
 
-            if next_c in counts and counts[next_c] > 0:
+            if next_c in counts:
                 counts[next_c] -= 1
                 cur_pos = abs_pos
                 result += diff
